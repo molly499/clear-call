@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearCall — Decision Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Landing Screen ── -->
+  <div id="landing" class="screen active">
+    <div class="landing-inner">
+      <div class="wordmark">
+        <span class="word-clear">Clear</span><span class="word-call">Call</span>
+        <div class="tagline">Decision Intelligence Engine</div>
+      </div>
+
+      <div class="hero-statement">
+        You already know the answer.<br/>
+        <em>We help you hear it.</em>
+      </div>
+
+      <div class="how-it-works">
+        <div class="step" data-n="1">
+          <div class="step-label">Describe</div>
+          <div class="step-desc">Tell us the decision keeping you up at night</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step" data-n="2">
+          <div class="step-label">Interrogate</div>
+          <div class="step-desc">We uncover your real values &amp; hidden biases</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step" data-n="3">
+          <div class="step-label">Clarity</div>
+          <div class="step-desc">A decisive, reasoned verdict — not a pros/cons list</div>
+        </div>
+      </div>
+
+      <div class="input-zone">
+        <label class="input-label">What decision are you wrestling with?</label>
+        <textarea
+          id="decision-input"
+          placeholder="e.g. I've been offered a higher-paying job but it means leaving a team I love. I don't know if the money is worth it..."
+          rows="4"
+        ></textarea>
+        <div class="input-hint">Be honest — the more real you are, the sharper the insight.</div>
+        <button id="start-btn" class="cta-btn">
+          <span>Begin Analysis</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="privacy-note">
+        🔒 Your responses are processed in-session only and never stored.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Analysis Screen ── -->
+  <div id="analysis" class="screen">
+    <div class="analysis-layout">
+
+      <!-- Left panel: progress -->
+      <aside class="progress-panel">
+        <div class="panel-logo">
+          <span class="word-clear">Clear</span><span class="word-call">Call</span>
+        </div>
+        <div class="stages-list">
+          <div class="stage-item active" data-stage="intake">
+            <div class="stage-dot"></div>
+            <div class="stage-info">
+              <div class="stage-name">Understand</div>
+              <div class="stage-sub">Mapping the decision</div>
+            </div>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-item" data-stage="values">
+            <div class="stage-dot"></div>
+            <div class="stage-info">
+              <div class="stage-name">Values</div>
+              <div class="stage-sub">What you actually care about</div>
+            </div>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-item" data-stage="bias_scan">
+            <div class="stage-dot"></div>
+            <div class="stage-info">
+              <div class="stage-name">Bias Scan</div>
+              <div class="stage-sub">What's distorting your thinking</div>
+            </div>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-item" data-stage="stress_test">
+            <div class="stage-dot"></div>
+            <div class="stage-info">
+              <div class="stage-name">Stress Test</div>
+              <div class="stage-sub">Each option vs your real values</div>
+            </div>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-item" data-stage="verdict">
+            <div class="stage-dot"></div>
+            <div class="stage-info">
+              <div class="stage-name">Verdict</div>
+              <div class="stage-sub">Your moment of clarity</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progress-fill" style="width: 20%"></div>
+          </div>
+          <div class="progress-label" id="progress-label">20% complete</div>
+        </div>
+
+        <button id="restart-btn" class="restart-btn">← Start over</button>
+      </aside>
+
+      <!-- Main chat area -->
+      <main class="chat-area">
+        <div class="stage-header">
+          <div class="stage-badge" id="stage-badge">Understanding Your Decision</div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="input-row" id="input-row">
+          <textarea
+            id="chat-input"
+            placeholder="Type your response..."
+            rows="2"
+          ></textarea>
+          <button id="send-btn" class="send-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
